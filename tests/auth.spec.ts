@@ -1,27 +1,13 @@
-import { test, expect, APIRequestContext } from '@playwright/test';
+import { test, expect } from '@playwright/test';
+import { generateUser, loginUser, registerUser } from './helpers/auth-helpers';
 
 test.describe.serial('Auth API Tests Based on Schema', () => {
-  const generateUser = () => {
-    const timestamp = Date.now();
-
-    return {
-      email: `authuser_${timestamp}@example.com`,
-      firstname: 'Playwright',
-      lastname: 'Tester',
-      password: 'StrongPass123!',
-      avatar: 'https://example.com/avatar.png',
-    };
-  };
-
-  const registeredUser = generateUser();
-
-  async function registerUser(request: APIRequestContext, userPayload: typeof registeredUser) {
-    return await request.post('/api/users', { data: userPayload });
-  }
-
-  async function loginUser(request: APIRequestContext, email: string, password: string) {
-    return await request.post('/api/login', { data: { email, password } });
-  }
+  const registeredUser = generateUser({
+    prefix: 'authuser',
+    firstname: 'Playwright',
+    lastname: 'Tester',
+    password: 'StrongPass123!',
+  });
 
   test('POST /api/users should register user with UserUpdate payload', async ({ request }) => {
     // Arrange

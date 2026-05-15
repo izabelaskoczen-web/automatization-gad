@@ -1,19 +1,16 @@
-import { test, expect, APIRequestContext } from '@playwright/test';
+import { test, expect } from '@playwright/test';
+import {
+  generateUser,
+  registerAndLoginUser,
+} from './helpers/auth-helpers';
 
 test.describe.serial('Articles API - Create (Schema-based)', () => {
-  const generateUser = () => {
-    const timestamp = Date.now();
-
-    return {
-      email: `articleuser_${timestamp}@example.com`,
-      firstname: 'Article',
-      lastname: 'Creator',
-      password: 'ArticlePassword123!',
-      avatar: 'https://example.com/avatar.png',
-    };
-  };
-
-  const user = generateUser();
+  const user = generateUser({
+    prefix: 'articleuser',
+    firstname: 'Article',
+    lastname: 'Creator',
+    password: 'ArticlePassword123!',
+  });
 
   let authToken = '';
 
@@ -24,23 +21,10 @@ test.describe.serial('Articles API - Create (Schema-based)', () => {
     image: 'https://example.com/article-image.png',
   });
 
-  async function registerUser(request: APIRequestContext, userPayload: typeof user) {
-    return await request.post('/api/users', { data: userPayload });
-  }
-
-  async function loginUser(request: APIRequestContext, email: string, password: string) {
-    return await request.post('/api/login', { data: { email, password } });
-  }
-
   test.beforeAll(async ({ request }) => {
     // Arrange
-    const email = user.email;
-    const password = user.password;
-
     // Act
-    const registerResponse = await registerUser(request, user);
-    const loginResponse = await loginUser(request, email, password);
-    const loginData = await loginResponse.json();
+    const { registerResponse, loginResponse, loginData } = await registerAndLoginUser(request, user);
 
     // Assert
     expect(registerResponse.status()).toBe(201);
