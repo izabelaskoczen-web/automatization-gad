@@ -1,3 +1,6 @@
+//Warto na początku rozważyć dodanie potrzebnych reporterów, które będą produkowały wyniki testów 
+// w różnych formatach:
+
 import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
