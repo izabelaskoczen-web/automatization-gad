@@ -6,13 +6,19 @@ test.describe.serial('Auth API Tests Based on Schema', () => {
     login: '/api/login',
   };
 
-  const registeredUser = {
-    email: `pw-user-${Date.now()}@example.com`,
-    firstname: 'Playwright',
-    lastname: 'Tester',
-    avatar: 'https://example.com/avatar.png',
-    password: 'StrongPass123!',
+  const generateUser = () => {
+    const timestamp = Date.now();
+
+    return {
+      email: `authuser_${timestamp}@example.com`,
+      firstname: 'Playwright',
+      lastname: 'Tester',
+      password: 'StrongPass123!',
+      avatar: 'https://example.com/avatar.png',
+    };
   };
+
+  const registeredUser = generateUser();
 
   const createLoginPayload = (password: string) => ({
     email: registeredUser.email,
