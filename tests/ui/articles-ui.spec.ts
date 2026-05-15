@@ -1,6 +1,25 @@
 import { test, expect } from '@playwright/test';
 import { ArticlesPage } from './pages/articles.page';
 
+test.describe("", () => {
+  test.beforeEach(async ({ page }) => {
+    // TODO: open the page
+  });
+
+  test.afterEach(async ({ page }) => {
+    // TODO: clear the data after the test
+  });
+
+  test("", async ({ page }) => {
+    // Arrange:
+    // Act:
+    // Assert:
+  });
+});
+
+
+
+
 test.describe('Articles UI', () => {
   test('should open articles page with core controls visible', async ({ page }) => {
     // Arrange
