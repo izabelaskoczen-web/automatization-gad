@@ -1,8 +1,5 @@
 import { test, expect } from '@playwright/test';
-import {
-  generateUser,
-  registerAndLoginUser,
-} from './helpers/auth-helpers';
+import { generateUser, registerAndLoginUser } from './helpers/auth-helpers';
 
 test.describe.serial('Articles API - Create (Schema-based)', () => {
   const user = generateUser({
@@ -23,6 +20,7 @@ test.describe.serial('Articles API - Create (Schema-based)', () => {
 
   test.beforeAll(async ({ request }) => {
     // Arrange
+
     // Act
     const { registerResponse, loginResponse, loginData } = await registerAndLoginUser(request, user);
 

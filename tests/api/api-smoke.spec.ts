@@ -125,4 +125,3 @@ test.describe('API Smoke Tests', () => {
     expect(response.status()).toBe(404);
   });
 });
-

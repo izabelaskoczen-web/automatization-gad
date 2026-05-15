@@ -14,11 +14,16 @@ export default defineConfig({
   ],
   use: {
     trace: 'on',
-    baseURL: 'http://localhost:3000'
+    baseURL: 'http://localhost:3000',
   },
   projects: [
     {
-      name: 'chromium',
+      name: 'api',
+      testMatch: /api\/.*\.spec\.ts/,
+    },
+    {
+      name: 'ui-chromium',
+      testMatch: /ui\/.*\.spec\.ts/,
       use: {
         ...devices['Desktop Chrome'],
         viewport: { width: 1280, height: 720 },
