@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { generateUser, loginUser, registerUser } from './helpers/auth-helpers';
+import { AuthApiClient } from './clients/auth-api.client';
+import { generateUser } from './factories/user.factory';
 
 test.describe.serial('Auth API Tests Based on Schema', () => {
   const registeredUser = generateUser({
@@ -11,10 +12,11 @@ test.describe.serial('Auth API Tests Based on Schema', () => {
 
   test('POST /api/users should register user with UserUpdate payload', async ({ request }) => {
     // Arrange
+    const authApi = new AuthApiClient(request);
     const payload = registeredUser;
 
     // Act
-    const response = await registerUser(request, payload);
+    const response = await authApi.registerUser(payload);
     const data = await response.json();
 
     // Assert
@@ -28,13 +30,14 @@ test.describe.serial('Auth API Tests Based on Schema', () => {
 
   test('POST /api/login should return access token for valid UserLoginData', async ({ request }) => {
     // Arrange
+    const authApi = new AuthApiClient(request);
     const payload = {
       email: registeredUser.email,
       password: registeredUser.password,
     };
 
     // Act
-    const response = await loginUser(request, payload.email, payload.password);
+    const response = await authApi.loginUser(payload.email, payload.password);
     const data = await response.json();
 
     // Assert
@@ -46,13 +49,14 @@ test.describe.serial('Auth API Tests Based on Schema', () => {
 
   test('POST /api/login should return 401 for invalid password', async ({ request }) => {
     // Arrange
+    const authApi = new AuthApiClient(request);
     const payload = {
       email: registeredUser.email,
       password: 'WrongPassword!',
     };
 
     // Act
-    const response = await loginUser(request, payload.email, payload.password);
+    const response = await authApi.loginUser(payload.email, payload.password);
 
     // Assert
     expect(response.status()).toBe(401);
@@ -60,6 +64,7 @@ test.describe.serial('Auth API Tests Based on Schema', () => {
 
   test('POST /api/users should reject payload missing required fields', async ({ request }) => {
     // Arrange
+    const authApi = new AuthApiClient(request);
     const payload = {
       email: `invalid-${Date.now()}@example.com`,
       lastname: 'OnlyLastname',
@@ -67,7 +72,7 @@ test.describe.serial('Auth API Tests Based on Schema', () => {
     };
 
     // Act
-    const response = await request.post('/api/users', { data: payload });
+    const response = await authApi.registerUser(payload);
 
     // Assert
     expect([400, 422]).toContain(response.status());
