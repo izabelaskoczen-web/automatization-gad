@@ -1,11 +1,6 @@
 import { test, expect, APIRequestContext } from '@playwright/test';
 
 test.describe.serial('Auth API Tests Based on Schema', () => {
-  const AUTH_ENDPOINTS = {
-    users: '/api/users',
-    login: '/api/login',
-  };
-
   const generateUser = () => {
     const timestamp = Date.now();
 
@@ -20,23 +15,20 @@ test.describe.serial('Auth API Tests Based on Schema', () => {
 
   const registeredUser = generateUser();
 
-  const createLoginPayload = (password: string) => ({
-    email: registeredUser.email,
-    password,
-  });
+  async function registerUser(request: APIRequestContext, userPayload: typeof registeredUser) {
+    return await request.post('/api/users', { data: userPayload });
+  }
 
-  const registerUser = (request: APIRequestContext) =>
-    request.post(AUTH_ENDPOINTS.users, { data: registeredUser });
-
-  const loginUser = (request: APIRequestContext, password: string) =>
-    request.post(AUTH_ENDPOINTS.login, { data: createLoginPayload(password) });
+  async function loginUser(request: APIRequestContext, email: string, password: string) {
+    return await request.post('/api/login', { data: { email, password } });
+  }
 
   test('POST /api/users should register user with UserUpdate payload', async ({ request }) => {
     // Arrange
     const payload = registeredUser;
 
     // Act
-    const response = await registerUser(request);
+    const response = await registerUser(request, payload);
     const data = await response.json();
 
     // Assert
@@ -50,10 +42,13 @@ test.describe.serial('Auth API Tests Based on Schema', () => {
 
   test('POST /api/login should return access token for valid UserLoginData', async ({ request }) => {
     // Arrange
-    const payload = createLoginPayload(registeredUser.password);
+    const payload = {
+      email: registeredUser.email,
+      password: registeredUser.password,
+    };
 
     // Act
-    const response = await loginUser(request, payload.password);
+    const response = await loginUser(request, payload.email, payload.password);
     const data = await response.json();
 
     // Assert
@@ -65,11 +60,13 @@ test.describe.serial('Auth API Tests Based on Schema', () => {
 
   test('POST /api/login should return 401 for invalid password', async ({ request }) => {
     // Arrange
-    const invalidPassword = 'WrongPassword!';
-    const payload = createLoginPayload(invalidPassword);
+    const payload = {
+      email: registeredUser.email,
+      password: 'WrongPassword!',
+    };
 
     // Act
-    const response = await loginUser(request, payload.password);
+    const response = await loginUser(request, payload.email, payload.password);
 
     // Assert
     expect(response.status()).toBe(401);
@@ -84,7 +81,7 @@ test.describe.serial('Auth API Tests Based on Schema', () => {
     };
 
     // Act
-    const response = await request.post(AUTH_ENDPOINTS.users, { data: payload });
+    const response = await request.post('/api/users', { data: payload });
 
     // Assert
     expect([400, 422]).toContain(response.status());

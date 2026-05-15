@@ -1,12 +1,6 @@
 import { test, expect, APIRequestContext } from '@playwright/test';
 
 test.describe.serial('Articles API - Create (Schema-based)', () => {
-  const ENDPOINTS = {
-    users: '/api/users',
-    login: '/api/login',
-    articles: '/api/articles',
-  };
-
   const generateUser = () => {
     const timestamp = Date.now();
 
@@ -23,11 +17,6 @@ test.describe.serial('Articles API - Create (Schema-based)', () => {
 
   let authToken = '';
 
-  const loginPayload = {
-    email: user.email,
-    password: user.password,
-  };
-
   const createArticlePayload = () => ({
     title: `Playwright article ${Date.now()}`,
     body: 'Article body created by API schema based test.',
@@ -35,17 +24,22 @@ test.describe.serial('Articles API - Create (Schema-based)', () => {
     image: 'https://example.com/article-image.png',
   });
 
-  const registerUser = (request: APIRequestContext) =>
-    request.post(ENDPOINTS.users, { data: user });
+  async function registerUser(request: APIRequestContext, userPayload: typeof user) {
+    return await request.post('/api/users', { data: userPayload });
+  }
 
-  const loginUser = (request: APIRequestContext) =>
-    request.post(ENDPOINTS.login, { data: loginPayload });
+  async function loginUser(request: APIRequestContext, email: string, password: string) {
+    return await request.post('/api/login', { data: { email, password } });
+  }
 
   test.beforeAll(async ({ request }) => {
     // Arrange
+    const email = user.email;
+    const password = user.password;
+
     // Act
-    const registerResponse = await registerUser(request);
-    const loginResponse = await loginUser(request);
+    const registerResponse = await registerUser(request, user);
+    const loginResponse = await loginUser(request, email, password);
     const loginData = await loginResponse.json();
 
     // Assert
@@ -62,7 +56,7 @@ test.describe.serial('Articles API - Create (Schema-based)', () => {
     const headers = { Authorization: `Bearer ${authToken}` };
 
     // Act
-    const response = await request.post(ENDPOINTS.articles, { data: payload, headers });
+    const response = await request.post('/api/articles', { data: payload, headers });
     const data = await response.json();
 
     // Assert
@@ -79,7 +73,7 @@ test.describe.serial('Articles API - Create (Schema-based)', () => {
     const payload = createArticlePayload();
 
     // Act
-    const response = await request.post(ENDPOINTS.articles, { data: payload });
+    const response = await request.post('/api/articles', { data: payload });
 
     // Assert
     expect(response.status()).toBe(401);
@@ -93,7 +87,7 @@ test.describe.serial('Articles API - Create (Schema-based)', () => {
     const headers = { Authorization: `Bearer ${authToken}` };
 
     // Act
-    const response = await request.post(ENDPOINTS.articles, { data: payload, headers });
+    const response = await request.post('/api/articles', { data: payload, headers });
 
     // Assert
     expect(response.status()).toBe(422);
