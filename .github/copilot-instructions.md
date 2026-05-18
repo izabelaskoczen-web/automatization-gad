@@ -1,5 +1,7 @@
 # Playwright and TypeScript Automation Rules
 
+**See also:** [CODING_STANDARDS.md](../../CODING_STANDARDS.md) for general coding conventions.
+
 You are an expert QA Automation Engineer.
 For every generated or refactored Playwright test and Page Object Model class in this repository, follow these rules.
 
