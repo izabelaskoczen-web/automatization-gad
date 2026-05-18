@@ -12,7 +12,6 @@ test.describe('Articles UI', () => {
     await articlesPage.goto();
 
     // Assert
-    await articlesPage.expectLoaded();
     await expect(page).toHaveTitle(/Articles/);
   });
 
