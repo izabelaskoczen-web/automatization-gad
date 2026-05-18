@@ -1,7 +1,7 @@
-import { expect, test } from '@playwright/test';
 import { ArticlesApiClient } from './clients/articles-api.client';
 import { AuthApiClient } from './clients/auth-api.client';
 import { generateUser } from './factories/user.factory';
+import { expect, test } from '@playwright/test';
 
 test.describe.serial('Articles API - Create (Schema-based)', () => {
   const user = generateUser({
