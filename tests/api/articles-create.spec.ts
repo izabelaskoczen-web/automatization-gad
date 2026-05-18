@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { ArticlesApiClient } from './clients/articles-api.client';
 import { AuthApiClient } from './clients/auth-api.client';
 import { generateUser } from './factories/user.factory';
@@ -13,7 +13,12 @@ test.describe.serial('Articles API - Create (Schema-based)', () => {
 
   let authToken = '';
 
-  const createArticlePayload = () => ({
+  const createArticlePayload = (): {
+    title: string;
+    body: string;
+    date: string;
+    image: string;
+  } => ({
     title: `Playwright article ${Date.now()}`,
     body: 'Article body created by API schema based test.',
     date: new Date().toISOString(),
@@ -25,7 +30,8 @@ test.describe.serial('Articles API - Create (Schema-based)', () => {
     const authApi = new AuthApiClient(request);
 
     // Act
-    const { registerResponse, loginResponse, loginData } = await authApi.registerAndLoginUser(user);
+    const { registerResponse, loginResponse, loginData } =
+      await authApi.registerAndLoginUser(user);
 
     // Assert
     expect(registerResponse.status()).toBe(201);
@@ -35,7 +41,9 @@ test.describe.serial('Articles API - Create (Schema-based)', () => {
     authToken = loginData.access_token;
   });
 
-  test('POST /api/articles should create article for valid ArticleCreate payload', async ({ request }) => {
+  test('POST /api/articles should create article for valid ArticleCreate payload', async ({
+    request,
+  }) => {
     // Arrange
     const articlesApi = new ArticlesApiClient(request);
     const payload = createArticlePayload();
@@ -53,7 +61,9 @@ test.describe.serial('Articles API - Create (Schema-based)', () => {
     expect(data).toHaveProperty('date');
   });
 
-  test('POST /api/articles should return 401 without bearer token', async ({ request }) => {
+  test('POST /api/articles should return 401 without bearer token', async ({
+    request,
+  }) => {
     // Arrange
     const articlesApi = new ArticlesApiClient(request);
     const payload = createArticlePayload();
@@ -65,7 +75,9 @@ test.describe.serial('Articles API - Create (Schema-based)', () => {
     expect(response.status()).toBe(401);
   });
 
-  test('POST /api/articles should return 422 for missing required fields', async ({ request }) => {
+  test('POST /api/articles should return 422 for missing required fields', async ({
+    request,
+  }) => {
     // Arrange
     const articlesApi = new ArticlesApiClient(request);
     const payload = {

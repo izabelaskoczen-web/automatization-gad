@@ -4,7 +4,6 @@ import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended'
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
-
 export default [
   { ignores: ['package-lock.json', 'playwright-report/**', 'test-results/**'] },
   { files: ['**/*.ts'] },

@@ -1,6 +1,5 @@
-//Warto na początku rozważyć dodanie potrzebnych reporterów, które będą produkowały wyniki testów 
+//Warto na początku rozważyć dodanie potrzebnych reporterów, które będą produkowały wyniki testów
 // w różnych formatach:
-
 import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
@@ -17,7 +16,7 @@ export default defineConfig({
   ],
   use: {
     trace: 'on',
-    baseURL: 'http://localhost:3000'
+    baseURL: 'http://localhost:3000',
   },
   projects: [
     {

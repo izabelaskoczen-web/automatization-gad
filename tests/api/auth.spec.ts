@@ -1,6 +1,6 @@
-import { test, expect } from '@playwright/test';
 import { AuthApiClient } from './clients/auth-api.client';
 import { generateUser } from './factories/user.factory';
+import { expect, test } from '@playwright/test';
 
 test.describe.serial('Auth API Tests Based on Schema', () => {
   const registeredUser = generateUser({
@@ -10,7 +10,9 @@ test.describe.serial('Auth API Tests Based on Schema', () => {
     password: 'StrongPass123!',
   });
 
-  test('POST /api/users should register user with UserUpdate payload', async ({ request }) => {
+  test('POST /api/users should register user with UserUpdate payload', async ({
+    request,
+  }) => {
     // Arrange
     const authApi = new AuthApiClient(request);
     const payload = registeredUser;
@@ -28,7 +30,9 @@ test.describe.serial('Auth API Tests Based on Schema', () => {
     expect(data).toHaveProperty('avatar', payload.avatar);
   });
 
-  test('POST /api/login should return access token for valid UserLoginData', async ({ request }) => {
+  test('POST /api/login should return access token for valid UserLoginData', async ({
+    request,
+  }) => {
     // Arrange
     const authApi = new AuthApiClient(request);
     const payload = {
@@ -47,7 +51,9 @@ test.describe.serial('Auth API Tests Based on Schema', () => {
     expect(data.access_token.length).toBeGreaterThan(0);
   });
 
-  test('POST /api/login should return 401 for invalid password', async ({ request }) => {
+  test('POST /api/login should return 401 for invalid password', async ({
+    request,
+  }) => {
     // Arrange
     const authApi = new AuthApiClient(request);
     const payload = {
@@ -62,7 +68,9 @@ test.describe.serial('Auth API Tests Based on Schema', () => {
     expect(response.status()).toBe(401);
   });
 
-  test('POST /api/users should reject payload missing required fields', async ({ request }) => {
+  test('POST /api/users should reject payload missing required fields', async ({
+    request,
+  }) => {
     // Arrange
     const authApi = new AuthApiClient(request);
     const payload = {

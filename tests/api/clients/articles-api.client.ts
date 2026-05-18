@@ -10,8 +10,13 @@ export type ArticleCreatePayload = {
 export class ArticlesApiClient {
   constructor(private readonly request: APIRequestContext) {}
 
-  async createArticle(payload: Record<string, unknown>, authToken?: string): Promise<APIResponse> {
-    const headers = authToken ? { Authorization: `Bearer ${authToken}` } : undefined;
+  async createArticle(
+    payload: Record<string, unknown>,
+    authToken?: string,
+  ): Promise<APIResponse> {
+    const headers = authToken
+      ? { Authorization: `Bearer ${authToken}` }
+      : undefined;
 
     return await this.request.post('/api/articles', {
       data: payload,

@@ -1,4 +1,4 @@
-import { expect, Locator, Page } from '@playwright/test';
+import { Locator, Page, expect } from '@playwright/test';
 
 export class ArticlesPage {
   readonly page: Page;
@@ -17,11 +17,11 @@ export class ArticlesPage {
     this.nextButton = page.getByTestId('next-button');
   }
 
-  async goto() {
+  async goto(): Promise<void> {
     await this.page.goto('/articles.html');
   }
 
-  async expectLoaded() {
+  async expectLoaded(): Promise<void> {
     await expect(this.searchInput).toBeVisible();
     await expect(this.searchButton).toBeVisible();
     await expect(this.currentPage).toBeVisible();
@@ -29,7 +29,7 @@ export class ArticlesPage {
     await expect(this.nextButton).toBeVisible();
   }
 
-  async search(text: string) {
+  async search(text: string): Promise<void> {
     await this.searchInput.fill(text);
     await this.searchButton.click();
   }

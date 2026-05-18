@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 test.describe('API Smoke Tests', () => {
   test('GET /api/login should return 200 or 401', async ({ request }) => {
@@ -100,7 +100,9 @@ test.describe('API Smoke Tests', () => {
     expect(response.status()).toBe(200);
   });
 
-  test('GET /api/schema should return 200 with openapi and paths', async ({ request }) => {
+  test('GET /api/schema should return 200 with openapi and paths', async ({
+    request,
+  }) => {
     // Arrange
     const endpoint = '/api/schema';
 
