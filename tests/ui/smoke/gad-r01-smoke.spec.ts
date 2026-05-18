@@ -1,7 +1,15 @@
 import { ArticlesPage } from '../pages/articles.page';
 import { CommentsPage } from '../pages/comments.page';
 import { HomePage } from '../pages/home.page';
-import { expect, test } from '@playwright/test';
+import { type Page, expect, test } from '@playwright/test';
+
+async function navigateByTopMenu(
+  page: Page,
+  section: 'Articles' | 'Comments' | 'Home',
+): Promise<void> {
+  const label = section === 'Home' ? /^(Home|🦎\s*GAD|GAD)$/i : section;
+  await page.getByRole('link', { name: label }).first().click();
+}
 
 test.describe('GAD-R01 @S02 smoke suite', () => {
   test('GAD-R01-01: Home page title contains GAD', async ({ page }) => {
@@ -54,7 +62,7 @@ test.describe('GAD-R01 @S02 smoke suite', () => {
 
     // Act
     await homePage.goto();
-    await homePage.navigateTo('Articles');
+    await navigateByTopMenu(page, 'Articles');
 
     // Assert
     await expect(page).toHaveURL(expectedArticlesUrl);
@@ -69,7 +77,7 @@ test.describe('GAD-R01 @S02 smoke suite', () => {
 
     // Act
     await articlesPage.goto();
-    await articlesPage.navigateTo('Comments');
+    await navigateByTopMenu(page, 'Comments');
 
     // Assert
     await expect(page).toHaveURL(expectedCommentsUrl);
@@ -84,7 +92,7 @@ test.describe('GAD-R01 @S02 smoke suite', () => {
 
     // Act
     await commentsPage.goto();
-    await commentsPage.navigateTo('Home');
+    await navigateByTopMenu(page, 'Home');
 
     // Assert
     await expect(page).toHaveURL(expectedHomeUrl);

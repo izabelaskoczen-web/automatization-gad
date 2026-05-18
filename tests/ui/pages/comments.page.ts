@@ -12,10 +12,4 @@ export class CommentsPage {
   async isLoaded(): Promise<boolean> {
     return await this.page.locator('body').isVisible();
   }
-
-  async navigateTo(section: string): Promise<void> {
-    const label =
-      section.toLowerCase() === 'home' ? /^(Home|🦎\s*GAD|GAD)$/i : section;
-    await this.page.getByRole('link', { name: label }).first().click();
-  }
 }
