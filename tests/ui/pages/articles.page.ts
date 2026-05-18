@@ -1,15 +1,15 @@
-import { Locator, Page } from '@playwright/test';
+import { Locator, Page, expect } from '@playwright/test';
 
 export class ArticlesPage {
-  readonly page: Page;
+  url = '/articles.html';
+
   readonly searchInput: Locator;
   readonly searchButton: Locator;
   readonly currentPage: Locator;
   readonly prevButton: Locator;
   readonly nextButton: Locator;
 
-  constructor(page: Page) {
-    this.page = page;
+  constructor(private page: Page) {
     this.searchInput = page.getByTestId('search-input');
     this.searchButton = page.getByTestId('search-button');
     this.currentPage = page.getByTestId('current-page');
@@ -18,7 +18,7 @@ export class ArticlesPage {
   }
 
   async goto(): Promise<void> {
-    await this.page.goto('/articles.html');
+    await this.page.goto(this.url);
   }
 
   async expectLoaded(): Promise<void> {
@@ -42,31 +42,8 @@ export class ArticlesPage {
   }
 
   async navigateTo(section: string): Promise<void> {
-    await this.clickMenuLink(section);
-  }
-
-  private async clickMenuLink(label: string): Promise<void> {
-    const normalizedLabel = label.toLowerCase();
-    const exactMatch =
-      normalizedLabel === 'home'
-        ? /^(Home|🦎\s*GAD|GAD)$/i
-        : new RegExp(`^${label}$`, 'i');
-    const flexibleMatch =
-      normalizedLabel === 'home' ? /(home|gad)/i : new RegExp(label, 'i');
-
-    const candidates = [
-      this.page.getByRole('link', { name: exactMatch }),
-      this.page.getByRole('link', { name: flexibleMatch }),
-      this.page.locator('a, [role="link"]').filter({ hasText: flexibleMatch }),
-    ];
-
-    for (const candidate of candidates) {
-      if ((await candidate.count()) > 0) {
-        await candidate.first().click();
-        return;
-      }
-    }
-
-    throw new Error(`Menu link not found: ${label}`);
+    const label =
+      section.toLowerCase() === 'home' ? /^(Home|🦎\s*GAD|GAD)$/i : section;
+    await this.page.getByRole('link', { name: label }).first().click();
   }
 }
