@@ -1,0 +1,68 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Games navigation" [ref=e3]:
+      - heading "🦎 GAD Go to Articles Go to Comments Go to Flashposts Go to Game List" [level=1] [ref=e4]:
+        - link "🦎 GAD" [ref=e5] [cursor=pointer]:
+          - /url: /
+        - link "Go to Articles" [ref=e6] [cursor=pointer]:
+          - /url: /articles.html
+          - button "Go to Articles" [ref=e7]: Articles
+        - link "Go to Comments" [ref=e8] [cursor=pointer]:
+          - /url: /comments.html
+          - button "Go to Comments" [ref=e9]: Comments
+        - link "Go to Flashposts" [ref=e10] [cursor=pointer]:
+          - /url: /flashposts.html
+          - button "Go to Flashposts" [ref=e11]: Flashposts
+        - link "Go to Game List" [ref=e12] [cursor=pointer]:
+          - /url: /games/games.html
+          - button "Go to Game List" [ref=e13]:
+            - generic [ref=e14]: 
+      - generic [ref=e15]:
+        - button [ref=e17]
+        - link "Visit Backoffice Tools" [ref=e18] [cursor=pointer]:
+          - /url: /tools/backoffice.html
+          - img "Backoffice Tools" [ref=e20]
+        - link "Visit jaktestowac.pl (opens in a new tab)" [ref=e21] [cursor=pointer]:
+          - /url: https://jaktestowac.pl
+          - img "jaktestowac.pl" [ref=e23]
+        - link "Visit jaktestowac.pl (opens in a new tab)" [ref=e24] [cursor=pointer]:
+          - /url: https://jaktestowac.pl
+  - alert [ref=e26] [cursor=pointer]
+  - main "🦎 GAD Go to Articles Go to Comments Go to Flashposts Go to Game List" [ref=e28]:
+    - button "Start New Game" [ref=e29] [cursor=pointer]
+    - status [ref=e30]: ...
+    - grid "Tic Tac Toe board" [ref=e31]:
+      - gridcell "Empty cell, row 1, column 1" [ref=e32] [cursor=pointer]
+      - gridcell "Empty cell, row 1, column 2" [ref=e33] [cursor=pointer]
+      - gridcell "Empty cell, row 1, column 3" [ref=e34] [cursor=pointer]
+      - gridcell "Empty cell, row 2, column 1" [ref=e35] [cursor=pointer]
+      - gridcell "Empty cell, row 2, column 2" [ref=e36] [cursor=pointer]
+      - gridcell "Empty cell, row 2, column 3" [ref=e37] [cursor=pointer]
+      - gridcell "Empty cell, row 3, column 1" [ref=e38] [cursor=pointer]
+      - gridcell "Empty cell, row 3, column 2" [ref=e39] [cursor=pointer]
+      - gridcell "Empty cell, row 3, column 3" [ref=e40] [cursor=pointer]
+    - generic [ref=e41]:
+      - generic [ref=e42]: "Player X: 0"
+      - generic [ref=e43]: "Player O: 0"
+    - link "Return to Tic Tac Toe Collection" [ref=e44] [cursor=pointer]:
+      - /url: ./tic-tac-toe-collection.html
+      - button "Return to Tic Tac Toe Collection" [ref=e45]
+    - link "Return to Games" [ref=e46] [cursor=pointer]:
+      - /url: ./games.html
+      - button "Return to Games" [ref=e47]
+  - contentinfo [ref=e48]:
+    - generic [ref=e49]:
+      - text: "Version: v2.8.8 © Copyright 2026"
+      - link "Visit jaktestowac.pl (opens in a new tab)" [ref=e50] [cursor=pointer]:
+        - /url: https://jaktestowac.pl
+        - text: jaktestowac.pl
+      - text: "|"
+      - link "Visit GitHub Repository (opens in a new tab)" [ref=e51] [cursor=pointer]:
+        - /url: https://github.com/jaktestowac/gad-gui-api-demo
+        - generic [ref=e52]: 
+        - text: GitHub Repository
+  - generic [ref=e53]:
+    - text: If you continue to use this site means you accept Terms and Conditions and Privacy Policy.
+    - generic [ref=e54]:
+      - generic [ref=e55] [cursor=pointer]: Accept
+      - generic [ref=e56] [cursor=pointer]: Reject
