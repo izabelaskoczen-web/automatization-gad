@@ -40,4 +40,12 @@ export class TicTacToeHotSeatPage {
   async clickStartNewGame(): Promise<void> {
     await this.startButton.click();
   }
+
+  async clickCell(index: number): Promise<void> {
+    await this.cells.nth(index).click();
+  }
+
+  async getCellText(index: number): Promise<string> {
+    return await this.cells.nth(index).textContent();
+  }
 }

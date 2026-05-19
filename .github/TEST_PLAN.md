@@ -19,35 +19,35 @@ This test plan outlines scenarios for validating the Tic-Tac-Toe hot-seat game i
 - [x] Assert board is empty (all 9 cells are empty)
 - [x] Assert scoreboard initialized (Player X: 0, Player O: 0)
 
-### 2. Game Start Transition
+### 2. Game Start Transition (Implemented)
 
 **Objective:** Verify state changes when starting a new game.
 
-- Click Start New Game button
-- Assert Start New Game button becomes disabled
-- Assert status changes to "X's turn"
-- Assert board remains empty
+- [x] Click Start New Game button
+- [x] Assert Start New Game button becomes disabled
+- [x] Assert status changes to "X's turn"
+- [x] Assert board remains empty
 
-### 3. Deterministic X-Win Scenario
+### 3. Deterministic X-Win Scenario (Implemented)
 
 **Objective:** Execute predefined winning sequence for Player X and verify score increments.
 
-- Start a new game
-- Play fixed sequence of cell moves to achieve X victory
-- Assert final status shows "Click start to play again"
-- Assert Player X score increments by 1
-- Assert completed board matches winning pattern
+- [x] Start a new game
+- [x] Play fixed sequence of cell moves to achieve X victory
+- [x] Assert final status shows "Click start to play again"
+- [x] Assert Player X score increments by 1
+- [x] Assert completed board matches winning pattern
 
-### 4. Deterministic Draw Scenario
+### 4. Deterministic Draw Scenario (Implemented)
 
 **Objective:** Execute sequence resulting in a draw and verify scores remain unchanged.
 
-- Start a new game
-- Play fixed sequence of cell moves to achieve draw state
-- Assert final status shows "Click start to play again"
-- Assert Player X score unchanged
-- Assert Player O score unchanged
-- Assert final board is completely filled
+- [x] Start a new game
+- [x] Play fixed sequence of cell moves to achieve draw state
+- [x] Assert final status shows "Click start to play again"
+- [x] Assert Player X score unchanged
+- [x] Assert Player O score unchanged
+- [x] Assert final board is completely filled
 
 ### 5. Turn Alternation During Active Game
 
