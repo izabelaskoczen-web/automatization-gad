@@ -1,0 +1,14 @@
+{
+	"servers": {
+		"my-mcp-server-gad": {
+			"type": "stdio",
+			"command": "npx",
+			"args": [
+				"-y",
+				"tsx",
+				"main.ts"
+			]
+		}
+	},
+	"inputs": []
+}

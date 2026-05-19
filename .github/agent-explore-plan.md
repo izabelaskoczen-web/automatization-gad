@@ -1,94 +1,61 @@
 # Agent Explore Plan
 
-Target explored: http://localhost:3000/games/tic-tac-toe-hot-seat.html
+## Ready-to-use prompt for the next agent
 
-## Page Map
+You are a QA exploration agent.
 
-- Global top navigation/header with links to Home, Articles, Comments, Flashposts, Game List.
-- Utility/header area with user dropdown and alert popup control.
-- Main game area containing:
-- Start New Game button.
-- Live game status text.
-- 3x3 board exposed as a grid with 9 gridcells.
-- Scoreboard area with Player X and Player O points.
-- Return links/buttons to Tic Tac Toe Collection and Games page.
-- Footer with version and external links.
+Your task is to explore and analyze this page first, then produce a clear action plan for test automation:
+http://localhost:3000/games/tic-tac-toe-hot-seat.html
 
-## Stable Locators
+### Scope
 
-- Start game action -> getByRole('button', { name: 'Start New Game' }).
-- Board container -> getByRole('grid', { name: 'Tic Tac Toe board' }).
-- Individual board cells -> getByRole('gridcell', { name: /row X, column Y/i }).
-- Status message -> getByRole('status').
-- Home link -> getByRole('link', { name: /GAD/i }).
-- Navigation links -> getByRole('link', { name: 'Go to Articles' | 'Go to Comments' | 'Go to Flashposts' | 'Go to Game List' }).
-- Return link/button -> getByRole('link', { name: 'Return to Tic Tac Toe Collection' }) and getByRole('link', { name: 'Return to Games' }).
-- Available data-testid values on this page (header/navigation scope):
-- open-articles
-- open-comments
-- open-flashposts
-- open-games
-- user-dropdown
-- btn-dropdown
-- alert-popup
+1. Start with page reconnaissance (no test implementation yet):
 
-## User Journey Steps
+- Identify key UI areas and controls.
+- Identify stable selectors (prefer data-testid, then role-based locators).
+- Identify game states and transitions visible in the UI.
 
-1. Open the Tic Tac Toe Hot Seat page and verify page title and main game UI are visible.
-2. Click Start New Game.
-3. Confirm game enters active state:
+2. Walk through the main user journey of a person who wants to play the game:
 
-- Start button becomes disabled.
-- Status changes to X's turn.
+- Open the page.
+- Start a new game (or equivalent action).
+- Make valid moves for both players in hot-seat mode.
+- Reach at least one completed game flow (win or draw).
+- Verify reset/restart behavior.
 
-4. Make alternating valid moves for X and O by clicking empty cells.
-5. Complete a winning scenario (verified during exploration):
+3. Report any risks for automation:
 
-- X: row1 col1
-- O: row2 col1
-- X: row1 col2
-- O: row2 col2
-- X: row1 col3
+- Dynamic selectors.
+- Timing or animation issues.
+- State resets between scenarios.
 
-6. Verify completed-game state:
+### Output format (required)
 
-- Status changes to Click start to play again.
-- Start button becomes enabled.
-- Score updates (observed: Player X incremented to 1).
+Return exactly these sections:
 
-7. Click Start New Game again and verify board reset:
+1. `Page Map`
 
-- All 9 cells are empty.
-- Status returns to X's turn.
-- Start button disabled during active game.
+- Bullet list of major page areas/components.
 
-8. Complete a draw scenario (verified during exploration):
+2. `Stable Locators`
 
-- X: r1c1, O: r1c2, X: r1c3, O: r2c2, X: r2c1, O: r3c1, X: r3c2, O: r2c3, X: r3c3.
+- Bullet list: element purpose -> recommended locator.
 
-9. Verify completed-game state after draw:
+3. `User Journey Steps`
 
-- Status changes to Click start to play again.
-- No winner-specific message observed.
+- Numbered end-to-end flow for a user playing the game.
 
-10. Click Start New Game once more and verify board reset works after draw as well.
+4. `Automation Action Plan`
 
-## Automation Action Plan
+- Numbered, implementation-ready steps for a separate coding agent.
+- Each step should be atomic and test-focused.
 
-1. Create a dedicated spec for the Tic Tac Toe Hot Seat smoke/regression flow.
-2. Add a page object for this screen only (URL, start button, board/gridcells, status, score labels).
-3. Implement test case: start game and verify initial active state (disabled start button + X turn + empty board).
-4. Implement test case: complete deterministic X win and verify end state + scoreboard increment.
-5. Implement test case: restart after win and verify board and status reset.
-6. Implement test case: complete deterministic draw and verify end state.
-7. Implement test case: restart after draw and verify board reset again.
-8. Add stable helper methods in POM for clicking a cell by coordinates and reading status text.
-9. Keep assertions only in spec files; no expect usage inside page object.
-10. Ensure each scenario is independent (no loops with multiple flows in one test).
+5. `Open Questions / Risks`
 
-## Open Questions / Risks
+- Bullet list of blockers, assumptions, or unclear behaviors.
 
-- Draw state currently appears to reuse generic status text (Click start to play again) without explicit draw message; assertion strategy should avoid assuming a dedicated draw label.
-- Global cookie/consent banner may appear and could intercept clicks depending on environment; test setup should handle/close it when necessary.
-- Score persistence between rounds is expected behavior (observed for winner flow); tests should define whether score reset is ever expected on this page.
-- Accessibility labels for gridcells are strong and stable now, but if labels change, coordinate-based locator strategy will need adjustment.
+### Important constraints
+
+- Do not write Playwright code yet.
+- Do not create or edit test files.
+- Focus on exploration quality and actionable planning for the automation agent.
