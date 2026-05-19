@@ -8,16 +8,16 @@ This test plan outlines scenarios for validating the Tic-Tac-Toe hot-seat game i
 
 ## Test Scenarios
 
-### 1. Initial Render and Idle State
+### 1. Initial Render and Idle State (Implemented)
 
 **Objective:** Verify page loads correctly with all controls visible and game in initial state.
 
-- Navigate to hot-seat page
-- Dismiss consent popup if present
-- Assert Start New Game button is enabled
-- Assert status displays idle placeholder (...)
-- Assert board is empty (all 9 cells are empty)
-- Assert scoreboard initialized (Player X: 0, Player O: 0)
+- [x] Navigate to hot-seat page
+- [x] Dismiss consent popup if present
+- [x] Assert Start New Game button is enabled
+- [x] Assert status displays idle placeholder (...)
+- [x] Assert board is empty (all 9 cells are empty)
+- [x] Assert scoreboard initialized (Player X: 0, Player O: 0)
 
 ### 2. Game Start Transition
 
@@ -122,7 +122,7 @@ This test plan outlines scenarios for validating the Tic-Tac-Toe hot-seat game i
 | Status Display  | `#messageLbl`                                      | `getByRole('status')`                              |
 | Board Container | `getByRole('grid', { name: 'Tic Tac Toe board' })` | —                                                  |
 | Board Cells     | `getByRole('gridcell')` by index                   | `getByRole('gridcell', { name: 'Empty cell...' })` |
-| Consent Popup   | `[data-testid='alert-popup']`                      | —                                                  |
+| Consent Popup   | `.cookies-infobar`                                 | `#cookies-infobar-accept`                          |
 
 ## Known Limitations & Assumptions
 
