@@ -1,14 +1,22 @@
 {
-	"servers": {
-		"my-mcp-server-gad": {
-			"type": "stdio",
-			"command": "npx",
-			"args": [
-				"-y",
-				"tsx",
-				"main.ts"
-			]
-		}
-	},
-	"inputs": []
+  "servers": {
+    "my-mcp-server-gad": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "tsx",
+        "main.ts"
+      ]
+    },
+    "playwright-test": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "playwright",
+        "run-test-mcp-server"
+      ]
+    }
+  },
+  "inputs": []
 }
