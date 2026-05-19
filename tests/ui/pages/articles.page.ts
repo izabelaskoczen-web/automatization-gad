@@ -5,6 +5,7 @@ export class ArticlesPage {
 
   readonly searchInput: Locator;
   readonly searchButton: Locator;
+  readonly articleLinks: Locator;
   readonly currentPage: Locator;
   readonly prevButton: Locator;
   readonly nextButton: Locator;
@@ -12,6 +13,7 @@ export class ArticlesPage {
   constructor(private page: Page) {
     this.searchInput = page.getByTestId('search-input');
     this.searchButton = page.getByTestId('search-button');
+    this.articleLinks = page.locator("a[href*='article.html?id=']");
     this.currentPage = page.getByTestId('current-page');
     this.prevButton = page.getByTestId('prev-button');
     this.nextButton = page.getByTestId('next-button');
@@ -31,5 +33,14 @@ export class ArticlesPage {
       (await this.searchInput.isVisible()) &&
       (await this.searchButton.isVisible())
     );
+  }
+
+  async getArticleLinksCount(): Promise<number> {
+    await this.page.waitForLoadState();
+    return this.articleLinks.count();
+  }
+
+  async openFirstArticle(): Promise<void> {
+    await this.articleLinks.first().click();
   }
 }

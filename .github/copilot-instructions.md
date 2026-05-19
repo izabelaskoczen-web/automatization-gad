@@ -7,7 +7,11 @@ For every generated or refactored Playwright test and Page Object Model class in
 
 ## Page Object Model Architecture
 
-- No assertions in POM files.
+- No assertions in POM files.await page.goto('http://localhost:3000/');
+  await page.getByRole('link', { name: ' Articles Explore and create' }).click();
+  await page.getByTestId('open-comments').click();
+  await page.getByTestId('open-flashposts').click();
+  await page.getByTestId('open-games').click();
 - Never import or use expect in page object classes.
 - POM classes contain only page structure, locators, and page specific user actions.
 - Do not place duplicated global navigation logic in each page class.
@@ -16,6 +20,26 @@ For every generated or refactored Playwright test and Page Object Model class in
 - Use this.url inside goto().
 - Use TypeScript parameter properties in constructors: constructor(private page: Page) {}
 - Do not declare page as a separate class property outside constructor.
+
+import { Page } from '@playwright/test';
+
+export class ExamplePage {
+url = '';
+constructor(protected page: Page) {}
+
+async goto(parameters = ''): Promise<void> {
+await this.page.goto(`${this.url}${parameters}`);
+}
+
+async getTitle(): Promise<string> {
+await this.page.waitForLoadState();
+return await this.page.title();
+}
+
+async waitForPageToLoadUrl(): Promise<void> {
+await this.page.waitForURL(this.url);
+}
+}
 
 ## Stability and Locators
 
